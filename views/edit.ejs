@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Edit Bill</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Bill</h1>
+        <form action="/edit/<%= bill.id %>" method="POST">
+            <div class="input-group">
+                <label for="previousUnit">Previous Unit</label>
+                <input type="number" name="previousUnit" id="previousUnit" value="<%= bill.previousUnit %>" required>
+            </div>
+
+            <div class="input-group">
+                <label for="currentUnit">Current Unit</label>
+                <input type="number" name="currentUnit" id="currentUnit" value="<%= bill.currentUnit %>" required>
+            </div>
+
+            <div class="input-group">
+                <label for="category">Category</label>
+                <select name="category" id="category" required>
+                    <option value="Residential" <%= bill.category === 'Residential' ? 'selected' : '' %>>Residential</option>
+                    <option value="Commercial" <%= bill.category === 'Commercial' ? 'selected' : '' %>>Commercial</option>
+                </select>
+            </div>
+
+            <button type="submit">Update Bill</button>
+            <a href="/" class="btn cancel-btn">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
